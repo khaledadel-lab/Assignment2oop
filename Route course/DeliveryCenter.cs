@@ -1,14 +1,16 @@
-﻿namespace Route_course
+﻿using static Route_course.Program;
+
+namespace Route_course
 {
     internal partial class Program
     {
-        public struct DeliveryCenter
+        public class DeliveryCenter
         {
             private Shipment[] shipments;
 
             public DeliveryCenter()
             {
-                shipments = new Shipment[10];
+                shipments = new Shipment[20];
             }
 
             public Shipment this[int index]
@@ -62,6 +64,47 @@
                 }
 
                 return false;
+            }
+
+            public bool RemoveShipment(string trackingCode)
+            {
+                if (string.IsNullOrWhiteSpace(trackingCode))
+                    return false;
+
+                for (int i = 0; i < shipments.Length; i++)
+                {
+                    if (shipments[i] != null && shipments[i].TrackingCode == trackingCode)
+                    {
+                        shipments[i] = null;
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+
+
+            public void PrintAllShipments()
+            {
+                Console.WriteLine("==========================================");
+                Console.WriteLine($"Delivery Center: {CenterName}");
+                Console.WriteLine("==========================================");
+
+                for (int i = 0; i < shipments.Length; i++)
+                {
+                    if (shipments[i] != null)
+                    {
+                        shipments[i].PrintShipment();
+                        Console.WriteLine("==========================================");
+                    }
+                }
+            }
+
+            public string CenterName { get; set; }
+
+            public DeliveryCenter(string centerName)
+            {
+                CenterName = centerName;
             }
         }
     }
